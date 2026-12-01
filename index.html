@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual Mirror</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>🪞 Virtual Mirror</h1>
+    <p>Look into the camera — it's like a real mirror, but with filters!</p>
+  </header>
+
+  <main>
+    <div class="mirror-stage">
+      <!-- The live camera feed (mirrored horizontally) -->
+      <video id="mirror-video" autoplay playsinline muted></video>
+      <!-- Canvas used to draw filtered frames -->
+      <canvas id="mirror-canvas"></canvas>
+      <div class="stage-overlay" id="stage-overlay">
+        <span id="status-text">Starting camera...</span>
+      </div>
+    </div>
+
+    <aside class="controls">
+      <h3>Effects</h3>
+      <div class="effect-group">
+        <button class="effect-btn active" data-effect="none">Normal</button>
+        <button class="effect-btn" data-effect="grayscale">Grayscale</button>
+        <button class="effect-btn" data-effect="sepia">Sepia</button>
+        <button class="effect-btn" data-effect="invert">Invert</button>
+        <button class="effect-btn" data-effect="blur">Blur</button>
+        <button class="effect-btn" data-effect="brightness">Brightness</button>
+        <button class="effect-btn" data-effect="contrast">Contrast</button>
+        <button class="effect-btn" data-effect="saturate">Saturate</button>
+      </div>
+
+      <h3>Controls</h3>
+      <div class="control-group">
+        <button id="btn-snapshot" class="btn-primary">📸 Snapshot</button>
+        <button id="btn-fullscreen" class="btn-secondary">⛶ Fullscreen</button>
+      </div>
+
+      <div class="gallery" id="gallery" style="display:none;">
+        <h3>Snapshots</h3>
+        <div id="gallery-images"></div>
+        <button id="btn-clear-gallery" class="btn-secondary" style="margin-top:10px;">Clear snapshots</button>
+      </div>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
